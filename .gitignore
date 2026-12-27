@@ -5,4 +5,5 @@ __pycache__/
 *.ckpt
 outputs/
 checkpoints/
+analysis/figures/
 .DS_Store

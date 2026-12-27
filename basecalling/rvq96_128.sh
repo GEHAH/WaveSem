@@ -30,7 +30,7 @@ run_job() {
 
 # 96
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/r_codebook_vqvae_cr32/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/r_codebook_vqvae_cr32/checkpoints/best_model.pth" \
   "[2,3,2]" \
   "[2,2,3,4,2]" \
   32\
@@ -38,7 +38,7 @@ run_job \
 
 # 128
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/r_codebook_vqvae_cr32/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/r_codebook_vqvae_cr32/checkpoints/best_model.pth" \
   "[2,4,2]" \
   "[2,2,4,4,2]" \
   32 \

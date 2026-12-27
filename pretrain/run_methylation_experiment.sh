@@ -17,7 +17,7 @@ set -euo pipefail
 
 # ──── 配置 ────────────────────────────────────────────────────────────────────
 
-ROOT_DIR="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain"
+ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # 输入数据路径 (请根据实际情况修改)

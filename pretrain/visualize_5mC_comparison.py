@@ -423,7 +423,7 @@ def generate_markdown_report(results, output_path, cr=64):
 def main():
     parser = argparse.ArgumentParser(description="Visualize 5mC baseline comparison results")
     parser.add_argument("--result_dir", type=str,
-                        default=str(Path("/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/methylation_5mC_comparison")))
+                        default=str(Path("./outputs/methylation_5mC_comparison")))
     parser.add_argument("--output_dir", type=str, default=None,
                         help="Output dir for figures (default: result_dir/figures)")
     parser.add_argument("--cr", type=int, default=64, help="Compression ratio used")

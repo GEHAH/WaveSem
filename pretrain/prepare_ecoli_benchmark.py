@@ -284,11 +284,11 @@ def main():
     )
     parser.add_argument(
         "--benchmark_dir", type=str,
-        default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/methylation_data/ont_benchmark",
+        default="./methylation_data/ont_benchmark",
         help="Path to the ONT benchmark data directory",
     )
     parser.add_argument("--output_dir", type=str,
-                        default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/methylation_data",
+                        default="./methylation_data",
                         help="Output directory for HDF5 files")
     parser.add_argument("--segment_length", type=int, default=10240)
     parser.add_argument("--stride", type=int, default=5120,

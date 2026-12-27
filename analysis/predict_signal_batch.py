@@ -5,7 +5,7 @@
 使用示例：
 python predict_signal_batch.py \
     --data /path/to/chunks.npy \
-    --checkpoint /owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wave_vqmodel_small_cnn_32/checkpoints/best_model.pth \
+    --checkpoint ./outputs/wave_vqmodel_small_cnn_32/checkpoints/best_model.pth \
     --batch-size 64 \
     --device cuda \
     --out /tmp/recon_results.npz

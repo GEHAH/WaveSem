@@ -28,14 +28,14 @@ run_job() {
 
 # 16
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wave_vqmodel_small_cnn_16/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/wave_vqmodel_small_cnn_16/checkpoints/best_model.pth" \
   1 \
   "[2]" \
   "${OUTPUT_DIR}/wave_16"
 
 # 32
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wave_vqmodel_small_cnn_32/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/wave_vqmodel_small_cnn_32/checkpoints/best_model.pth" \
   2 \
   "[2,2]" \
   "${OUTPUT_DIR}/wave_32"

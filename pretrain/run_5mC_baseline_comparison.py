@@ -52,7 +52,7 @@ except ImportError:
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-PROJECT_DIR = Path("/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain")
+PROJECT_DIR = Path(os.environ.get("WAVESEM_ROOT", str(Path(__file__).resolve().parent)))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 

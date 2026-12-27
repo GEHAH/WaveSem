@@ -1,7 +1,8 @@
-# WaveSem pretraining and the analyses under pretrain/ and analysis/.
-# Install into the environment that already has a CUDA build of PyTorch.
+# WaveSem pretraining, evaluation (E1-E14), and figure reproduction under pretrain/ and analysis/.
+# Install into an environment that already has a CUDA build of PyTorch.
 torch
 numpy
+scipy
 h5py
 PyWavelets
 vector-quantize-pytorch
@@ -10,6 +11,7 @@ tqdm
 tensorboard
 scikit-learn
 matplotlib
+seaborn
 einops
 pandas
 torchaudio
@@ -17,7 +19,7 @@ local-attention
 gateloop-transformer
 packaging
 
-# Basecalling (basecalling/) additionally needs the packages listed in
-# basecalling/requirements.txt, including fast_ctc_decode, parasail and pandas.
-# Those pins target the upstream Python 3.7 stack; match them to the
-# environment that already trains the CRF decoder.
+# Optional packages required only for specific appendix benchmarks:
+# - E1/E7 (POD5/SLOW5 real file-level compression): pod5, slow5tools (>=1.4.0 CLI)
+# - E11/E14 (BAM/EM-seq/Dorado alignment evaluation): pysam
+# - Basecalling (basecalling/): fast_ctc_decode, parasail, ont_fast5_api (see basecalling/requirements.txt)

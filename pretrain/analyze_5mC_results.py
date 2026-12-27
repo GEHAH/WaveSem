@@ -475,7 +475,7 @@ def generate_report(experiment_results, history, wt_probs, save_path):
 def main():
     parser = argparse.ArgumentParser(description="Analyze 5mC experiment results")
     parser.add_argument("--result_dir", type=str,
-                        default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/methylation_5mC_ecoli",
+                        default="./outputs/methylation_5mC_ecoli",
                         help="Path to experiment results directory")
     parser.add_argument("--output_dir", type=str, default=None,
                         help="Path to save figures. Default: {result_dir}/figures")

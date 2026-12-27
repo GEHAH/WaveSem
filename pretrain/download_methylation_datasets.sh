@@ -7,7 +7,7 @@
 
 set -e
 
-BASE_DIR="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/methylation_data"
+BASE_DIR="${BASE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/methylation_data}"
 mkdir -p ${BASE_DIR}
 
 echo "=============================================="

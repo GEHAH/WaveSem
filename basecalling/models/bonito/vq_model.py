@@ -737,7 +737,7 @@ class VQVAEModel_basecalling(BaseModelImpl):
             decoder_stride = ast.literal_eval(decoder_stride)  # 如果是字符串，转换为列表
         decoder_stride = [int(s) for s in decoder_stride] 
         super(VQVAEModel_basecalling, self).__init__(*args, **kwargs)
-        self.vqvae_model = VQVAEModel(vqvae_model_path='/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/ont_pretrain/best_model.pth', stride=vqvae_stride, freeze_encoder=True)
+        self.vqvae_model = VQVAEModel(vqvae_model_path='./outputs/ont_pretrain/best_model.pth', stride=vqvae_stride, freeze_encoder=True)
         self.decoder_basecalling = Decoder_basecalling(embedding_dim=512, hidden_dim=256, num_layers=6, output_dim=512, stride=decoder_stride)
         self.dropout = nn.Dropout(0.2)
         self.bonito_encoder = nn.Sequential(BonitoLSTM(512, 512, reverse = False),

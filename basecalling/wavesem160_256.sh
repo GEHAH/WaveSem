@@ -28,7 +28,7 @@ run_job() {
 
 # 96
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wavesem_pretrain_128_stride/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/wavesem_pretrain_128_stride/checkpoints/best_model.pth" \
   256 \
   "[2,5,2]" \
   "[2,5]" \
@@ -36,7 +36,7 @@ run_job \
 
 # 128
 run_job \
-  "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wavesem_pretrain_160_stride/checkpoints/best_model.pth" \
+  "${PRETRAIN_OUT:-../pretrain/outputs}/wavesem_pretrain_160_stride/checkpoints/best_model.pth" \
   256 \
   "[2,4,4]" \
   "[2,4,2]" \

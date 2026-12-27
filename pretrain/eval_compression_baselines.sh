@@ -15,10 +15,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}"
 
 # ===== 配置 =====
-COMPRESS_STATS="/owenbhe/buddy1/lqszchen/ONT/ont_paper/wave_result/compress_stats.json"
-EVAL_RESULTS="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_results/results_20251102_181341/compression_results.json"
-DATA_PATH="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/raw_data/temp_signal_segments_10240"
-OUTPUT_DIR="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/compression_baselines"
+COMPRESS_STATS="../analysis/compress_stats.json"
+EVAL_RESULTS="./outputs/compression_results.json"
+DATA_PATH="${ROOT_DIR:-.}/raw_data/temp_signal_segments_10240"
+OUTPUT_DIR="${ROOT_DIR:-.}/outputs/compression_baselines"
 
 # 解析参数
 SKIP_VBZ_PROXY=""

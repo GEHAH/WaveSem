@@ -8,8 +8,8 @@
 # ============================================================================
 set -euo pipefail
 
-# PY=${PY:-/data/home/lqszchen/miniconda3/envs/llm3.10/bin/python}
-DATA_ROOT="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain"
+# PY=${PY:-${PYTHON:-python3}}
+DATA_ROOT="${DATA_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CKPT=${CKPT:-$DATA_ROOT/outputs/wave_vqmodel/checkpoints/best_model.pth}
 DATA=${DATA:-$DATA_ROOT/raw_data/temp_signal_segments_10240}

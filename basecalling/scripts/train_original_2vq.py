@@ -52,9 +52,9 @@ def generate_log_df(losses_keys, metrics_keys):
 if __name__ == '__main__':
     
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir-train", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/ont_basecalling/data/example_data_dna_r10.4.1_v0',help='Path where the training data for the dataloaders is stored')
-    parser.add_argument("--data-dir-val", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/ont_basecalling/data/example_data_dna_r10.4.1_v0/validation',help='Path where the validation data for the dataloaders is stored')
-    parser.add_argument("--output-dir", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/basecalling_architectures/results',help='Path where the model is saved')
+    parser.add_argument("--data-dir-train", type=str, default = './data/example_data_dna_r10.4.1_v0',help='Path where the training data for the dataloaders is stored')
+    parser.add_argument("--data-dir-val", type=str, default = './data/example_data_dna_r10.4.1_v0/validation',help='Path where the validation data for the dataloaders is stored')
+    parser.add_argument("--output-dir", type=str, default = '../basecalling/results',help='Path where the model is saved')
     parser.add_argument("--model", type=str, choices=[
         'bonito',
         'catcaller',

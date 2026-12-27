@@ -21,11 +21,11 @@ export HDF5_USE_FILE_LOCKING=${HDF5_USE_FILE_LOCKING:-"FALSE"}
 #   export WARMUP_EPOCHS=1
 #   bash ONT/ont_paper/ont_pretrain/train_wave_vqmodel_accelerate.sh
 
-ROOT_DIR="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain"
+ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Data
-DATA_PATH=${DATA_PATH:-"/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/raw_data/temp_signal_segments_10240"}
+DATA_PATH=${DATA_PATH:-"${ROOT_DIR:-.}/raw_data/temp_signal_segments_10240"}
 SEGMENT_LENGTH=${SEGMENT_LENGTH:-10240}
 MAX_FILES=${MAX_FILES:-10}      # 0 = all
 NUM_WORKERS=${NUM_WORKERS:-16}
@@ -64,12 +64,12 @@ MAIN_PORT=${MAIN_PORT:-29501}
 
 # Output
 RUN_NAME=${RUN_NAME:-"wavesem_ogate"}
-OUT_DIR=${OUT_DIR:-"/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/${RUN_NAME}_ogate"}
+OUT_DIR=${OUT_DIR:-"${ROOT_DIR:-.}/outputs/${RUN_NAME}_ogate"}
 MODEL_DIR="${OUT_DIR}/checkpoints"
 LOG_DIR="${OUT_DIR}/logs"
 PROJECT_NAME=${PROJECT_NAME:-"wavesem_ogate_pretrain"}
 CHECKPOINT_INTERVAL=${CHECKPOINT_INTERVAL:-1}
-RESUME_FROM=${RESUME_FROM:-'/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wavesem_ogate_ogate/checkpoints/epoch_16.pth'}  # path to *.pth
+RESUME_FROM=${RESUME_FROM:-'${ROOT_DIR:-.}/outputs/wavesem_ogate_ogate/checkpoints/epoch_16.pth'}  # path to *.pth
 
 mkdir -p "${MODEL_DIR}" "${LOG_DIR}"
 

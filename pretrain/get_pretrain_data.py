@@ -428,13 +428,13 @@ if __name__ == '__main__':
     
     parser = argparse.ArgumentParser(description='Process POD5 data to H5 format')
     parser.add_argument('--read_ids_file', type=str, required=False,
-                        default='/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/raw_data/long_reads_id_2.txt',
+                        default='./raw_data/long_reads_id_2.txt',
                         help='Path to read IDs file')
     parser.add_argument('--pod5_dir', type=str, required=False,
                         default='/apdcephfs_qy3/share_301997302/chenchenqin/buddy1/jayjlzhou/giab_2025.01/flowcells/HG001/PAW79146/pod5',
                         help='POD5 directory path')
     parser.add_argument('--output', type=str, required=False,
-                        default='/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/raw_data/signal_segments_10240.h5',
+                        default='./raw_data/signal_segments_10240.h5',
                         help='Output H5 file path')
     parser.add_argument('--segment_length', type=int, default=10240,
                         help='Segment length (default: 10240)')

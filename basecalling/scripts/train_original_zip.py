@@ -60,9 +60,9 @@ def generate_log_df(losses_keys, metrics_keys):
 if __name__ == '__main__':
     
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir-train", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/ont_basecalling/data/example_data_dna_r10.4.1_v0',help='Path where the training data for the dataloaders is stored')
-    parser.add_argument("--data-dir-val", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/ont_basecalling/data/example_data_dna_r10.4.1_v0/validation',help='Path where the validation data for the dataloaders is stored')
-    parser.add_argument("--output-dir", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/basecalling_architectures/results',help='Path where the model is saved')
+    parser.add_argument("--data-dir-train", type=str, default = './data/example_data_dna_r10.4.1_v0',help='Path where the training data for the dataloaders is stored')
+    parser.add_argument("--data-dir-val", type=str, default = './data/example_data_dna_r10.4.1_v0/validation',help='Path where the validation data for the dataloaders is stored')
+    parser.add_argument("--output-dir", type=str, default = '../basecalling/results',help='Path where the model is saved')
     parser.add_argument("--model", type=str, choices=[
         'bonito',
         'catcaller',
@@ -91,7 +91,7 @@ if __name__ == '__main__':
     parser.add_argument("--use-scaler", action='store_true', help='use 16bit float precision')
     parser.add_argument("--overwrite",default=True, action='store_true', help='delete existing files in folder')
     parser.add_argument("--checkpoint", type=str, help='checkpoint file to resume training')
-    parser.add_argument("--vqvae_model_path", type=str, default = '/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/wave_vqmodel_small_cnn/checkpoints/best_model.pth', help='Path to the VQVAE model')
+    parser.add_argument("--vqvae_model_path", type=str, default = './outputs/wave_vqmodel_small_cnn/checkpoints/best_model.pth', help='Path to the VQVAE model')
     parser.add_argument("--decoder_stride", type=str_to_list, default = [2,2,2], help='Stride for the decoder model')
     parser.add_argument("--strides", type=str, default = "[2, 2, 2, 2]", help='Stride for the VQVAE model')
     parser.add_argument("--cnn_compression_ratio", type=int, default = 4, help='Compression ratio for the CNN model')

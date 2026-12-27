@@ -11,7 +11,7 @@
 set -euo pipefail
 
 # ── 配置 ─────────────────────────────────────────────────────────────────
-# PY=${PY:-/data/home/lqszchen/miniconda3/envs/llm3.10/bin/python}   # 若 GPU 机器路径不同, 用 PY=... 覆盖
+# PY=${PY:-${PYTHON:-python3}}   # 若 GPU 机器路径不同, 用 PY=... 覆盖
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODELS=${MODELS:-soundstream}
 EPOCHS=${EPOCHS:-30}

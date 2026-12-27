@@ -7,7 +7,7 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 #   - Single-codebook VQ-VAE (no dual-stream)
 #
 # 用法：
-#   bash /owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/sweep_compression_ratios_baselines.sh
+#   bash ./sweep_compression_ratios_baselines.sh
 #
 # 可通过环境变量覆盖（与各自 train_*.sh 一致）：
 #   export DATA_PATH=...
@@ -15,7 +15,7 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 #   export BATCH_SIZE=...
 #   export CUDA_VISIBLE_DEVICES=...
 
-ROOT_DIR="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain"
+ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 RATIOS_STR="${RATIOS:-"16 64 128 32"}"

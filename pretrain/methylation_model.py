@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 methylation_model.py
@@ -274,7 +275,7 @@ def build_methylation_detector(
     """
     # 导入你的预训练模型
     import sys
-    sys.path.insert(0, "/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from wave_vqmodel import WaveletMambaDualStreamVQVAE
 
     # 创建预训练模型

@@ -808,16 +808,16 @@ def plot_rate_distortion(results: List[CompressionResult], output_path: str):
 def parse_args():
     p = argparse.ArgumentParser(description="Unified compression baseline comparison")
     p.add_argument("--compress_stats", type=str,
-                   default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/wave_result/compress_stats.json",
+                   default="../analysis/compress_stats.json",
                    help="Path to compress_stats.json (WaveSem measured data)")
     p.add_argument("--eval_results", type=str,
-                   default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_results/results_20251102_181341/compression_results.json",
+                   default="./outputs/compression_results.json",
                    help="Path to compression_results.json (WaveSem evaluation metrics)")
     p.add_argument("--data_path", type=str,
-                   default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/raw_data/temp_signal_segments_10240",
+                   default="./raw_data/temp_signal_segments_10240",
                    help="Path to H5 data for VBZ proxy measurement")
     p.add_argument("--output_dir", type=str,
-                   default="/owenbhe/buddy1/lqszchen/ONT/ont_paper/ont_pretrain/outputs/compression_baselines",
+                   default="./outputs/compression_baselines",
                    help="Output directory for results")
     p.add_argument("--skip_vbz_proxy", action="store_true",
                    help="Skip VBZ proxy measurement (use literature data only)")
