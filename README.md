@@ -9,7 +9,7 @@ A multi-level discrete wavelet transform (DWT) separates each latent sequence in
 </p>
 
 <p align="center"><em>
-A CNN encoder maps raw ionic current into a latent sequence. Multi-level DWT separates a low-frequency semantic stream (Transformer + 6-layer RVQ) from a high-frequency texture stream (hierarchical gated fusion + 2-layer RVQ). Reconstruction applies IDWT and a CNN decoder.
+<b>Figure 1. Overview of the WaveSem architecture.</b> A CNN encoder extracts latent features that are decomposed by a multi-level DWT into a low-frequency semantic core and multi-scale high-frequency details. The <b>Semantic Stream</b> contextualizes the core with a Transformer encoder and quantizes it via a 6-layer RVQ, while the <b>Texture Stream</b> aggregates multi-scale residuals through Hierarchical Gated Fusion, a 2-layer RVQ, and a hierarchical upsampling decoder before multi-level IDWT and CNN reconstruction.
 </em></p>
 
 ## Abstract
@@ -28,6 +28,40 @@ High-throughput scientific sensing, exemplified by nanopore genomics, faces a re
 | 5mC CpG linear probe (frozen encoder, segment-level) | ACC **0.852**, F1 **0.851**, AUROC **0.928**, AUPRC **0.936** |
 | Per-CpG 5mC read-level AUROC / EM-seq concordance | AUROC **0.930** (*n* ≈ 400k), titration *r* **0.898**, concordance **0.949** |
 | Cross-organism OOD transfer (HG002 → *E. coli*, zero-shot) | MSE `0.0757 → 0.0830` (+9.6% rel.), Pearson *r* `0.934 → 0.930` |
+
+## Visual Results
+
+<p align="center">
+  <img src="assets/reconstruction_psd.png" alt="Reconstruction fidelity and PSD analysis" width="100%">
+</p>
+
+<p align="center"><em>
+<b>Figure 2. Reconstruction fidelity and spectral error analysis.</b> (a) MSE and multi-scale STFT reconstruction error across temporal downsampling ratios (16×–128×) comparing WaveSem against Standard VQ-VAE. (b) Power spectral density (PSD) at 64× and 32× showing that reconstruction error remains roughly two orders of magnitude below the original signal energy across the low-frequency biological band.
+</em></p>
+
+<p align="center">
+  <img src="assets/codebook_tsne.png" alt="Codebook utilization heatmaps and quantized t-SNE" width="100%">
+</p>
+
+<p align="center"><em>
+<b>Figure 3. Codebook utilization and disentangled latent space.</b> (a, b) Codebook activation heatmaps and active-code ratios evaluated in strict <code>eval()</code> mode over 5,000 held-out HG002 segments (800,000 tokens per layer); high active-code ratios across layers confirm effective utilization without codebook collapse. (c) t-SNE visualization of quantized Semantic and Texture Stream features showing clear cross-stream separation.
+</em></p>
+
+<p align="center">
+  <img src="assets/downsampling_rd_gflops.png" alt="Downsampling stability, rate-distortion frontier, and GFLOPs" width="100%">
+</p>
+
+<p align="center"><em>
+<b>Figure 4. Semantic stability, rate–distortion frontier, and computational efficiency.</b> (a) Best-epoch basecalling accuracy (left axis) and exact integer latent sequence lengths (right axis, orange: [640, 320, 160, 107, 80, 64] tokens for <em>T</em> = 10,240) across 16×–160× downsampling. (b) Held-out strict-<code>eval()</code> rate–distortion MSE across downsampling rates. (c) Encoder inference cost (GFLOPs).
+</em></p>
+
+<p align="center">
+  <img src="assets/stream_decomposition.png" alt="Frequency-structured stream decomposition waveforms" width="100%">
+</p>
+
+<p align="center"><em>
+<b>Figure 5. Frequency-structured stream decomposition on held-out ONT signals.</b> For two representative nanopore current windows (samples 2,000–6,000): (a) full WaveSem reconstruction combining both streams, (b) Semantic Stream low-frequency reconstruction capturing discrete k-mer translocation plateaus, and (c) Texture Stream high-frequency residual capturing fine-grained ionic-current fluctuations.
+</em></p>
 
 ## Pretrained Checkpoints (Google Drive)
 
@@ -69,7 +103,7 @@ sha256sum -c SHA256SUMS.txt
 pretrain/     WaveSem architecture, pretraining, ablations, 5mC probing, and E1-E14 evaluation scripts
 basecalling/  Token-to-CRF basecalling decoder and training scripts (adapted from basecalling_architectures)
 analysis/     Reconstruction, bitrate, GFLOPs, and paper figure reproduction (Fig. 3, 4, 7)
-assets/       Architecture overview diagram
+assets/       Architecture diagram and paper result figures used in README
 ```
 
 `pretrain/soundstream/audiolm-pytorch-main/` vendors the SoundStream baseline.
@@ -122,7 +156,7 @@ bash train_wave_vqmodel_accelerate.sh
 
 ### 1. Basecalling (`basecalling/`)
 
-Trains a 5-layer Bonito-style BiLSTM--CRF decoder on post-quantization token embeddings (with the encoder jointly adapted during training; see paper Section 4.2 and Appendix D):
+Trains a 5-layer Bonito-style BiLSTM–CRF decoder on post-quantization token embeddings (with the encoder jointly adapted during training; see paper Section 4.2 and Appendix D):
 
 ```bash
 cd basecalling
@@ -151,7 +185,7 @@ bash run_E11_emseq_site_compare.sh     # EM-seq & DeepMod2 site-level concordanc
 
 | Script | Experiment (Paper Appendix) |
 | --- | --- |
-| `run_E1_real_exzd.sh` / `run_E1lite_bit_truncation.sh` | Authentic `slow5tools` (SLOW5 / ex-zd) file-level CR & bit-truncation R--D curve |
+| `run_E1_real_exzd.sh` / `run_E1lite_bit_truncation.sh` | Authentic `slow5tools` (SLOW5 / ex-zd) file-level CR & bit-truncation R–D curve |
 | `run_E2_recon_basecall.sh` / `run_E2b_finetune_codec.sh` | Frozen raw-signal Bonito on reconstructed waveforms $\hat{\mathbf{x}}$ (zero-shot & codec-adapted) |
 | `run_E5_ood_generalization.sh` / `run_E12_ood_r9_gc.sh` | Zero-shot cross-organism (*E. coli*), cross-chemistry (R10.4.1 → R9.4.1), and GC-content OOD |
 | `run_E6_disentanglement.sh` / `eval_texture_stream_ablation.sh` | Cross-stream CKA, token NMI, spectral flatness, and stream-wise ablations |
@@ -161,7 +195,7 @@ bash run_E11_emseq_site_compare.sh     # EM-seq & DeepMod2 site-level concordanc
 
 ### 4. Reproducing Paper Figures (`analysis/`)
 
-To regenerate native vector PDFs for **Figure 3** (codebook heatmaps + quantized t-SNE), **Figure 4** (downsampling stability, R--D frontier, GFLOPs), and **Appendix Figure 7** (rank-frequency distributions) directly from the included strict-`eval()` measurements (`analysis/paper_figure_data.json`):
+To regenerate native vector PDFs for **Figure 3** (codebook heatmaps + quantized t-SNE), **Figure 4** (downsampling stability, R–D frontier, GFLOPs), and **Appendix Figure 7** (rank-frequency distributions) directly from the included strict-`eval()` measurements (`analysis/paper_figure_data.json`):
 
 ```bash
 python analysis/reproduce_paper_figures.py --out-dir analysis/figures
